@@ -24,9 +24,14 @@ export default [
   {
     header: 'Administration',
     items: [
-      { label: 'Employees', icon: 'badge', permission: 'employee.view', soon: true },
-      { label: 'Departments', icon: 'apartment', permission: 'department.view', soon: true },
-      { label: 'Locations', icon: 'place', permission: 'location.view', soon: true },
+      { label: 'Employees', icon: 'badge', to: '/employees', permission: 'employee.view' },
+      {
+        label: 'Departments',
+        icon: 'apartment',
+        to: '/departments',
+        permission: 'department.view',
+      },
+      { label: 'Locations', icon: 'place', to: '/locations', permission: 'location.view' },
       { label: 'Users & Roles', icon: 'manage_accounts', permission: 'user.view', soon: true },
       { label: 'Settings', icon: 'settings', permission: 'settings.manage', soon: true },
     ],

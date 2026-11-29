@@ -29,6 +29,24 @@ const routes = [
         meta: { title: 'Dashboard', permission: 'dashboard.view' },
       },
       {
+        path: 'employees',
+        name: 'employees',
+        component: () => import('@/pages/admin/EmployeesPage.vue'),
+        meta: { title: 'Employees', permission: 'employee.view' },
+      },
+      {
+        path: 'departments',
+        name: 'departments',
+        component: () => import('@/pages/admin/DepartmentsPage.vue'),
+        meta: { title: 'Departments', permission: 'department.view' },
+      },
+      {
+        path: 'locations',
+        name: 'locations',
+        component: () => import('@/pages/admin/LocationsPage.vue'),
+        meta: { title: 'Locations', permission: 'location.view' },
+      },
+      {
         path: 'forbidden',
         name: 'forbidden',
         component: () => import('@/pages/ForbiddenPage.vue'),
