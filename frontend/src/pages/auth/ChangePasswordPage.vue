@@ -17,33 +17,57 @@
         <q-input
           v-model="form.current_password"
           label="Current password"
-          type="password"
+          :type="show.current_password ? 'text' : 'password'"
           outlined
           autocomplete="current-password"
           :error="!!errors.current_password"
           :error-message="errors.current_password"
           :rules="[(v) => !!v || 'Required']"
-        />
+        >
+          <template #append>
+            <q-icon
+              :name="show.current_password ? 'visibility_off' : 'visibility'"
+              class="cursor-pointer"
+              @click="show.current_password = !show.current_password"
+            />
+          </template>
+        </q-input>
         <q-input
           v-model="form.new_password"
           label="New password"
-          type="password"
+          :type="show.new_password ? 'text' : 'password'"
           outlined
           autocomplete="new-password"
           :error="!!errors.new_password"
           :error-message="errors.new_password"
           :rules="[(v) => !!v || 'Required', passwordRule]"
-        />
+        >
+          <template #append>
+            <q-icon
+              :name="show.new_password ? 'visibility_off' : 'visibility'"
+              class="cursor-pointer"
+              @click="show.new_password = !show.new_password"
+            />
+          </template>
+        </q-input>
         <q-input
           v-model="form.confirm_password"
           label="Confirm new password"
-          type="password"
+          :type="show.confirm_password ? 'text' : 'password'"
           outlined
           autocomplete="new-password"
           :error="!!errors.confirm_password"
           :error-message="errors.confirm_password"
           :rules="[(v) => v === form.new_password || 'Passwords do not match']"
-        />
+        >
+          <template #append>
+            <q-icon
+              :name="show.confirm_password ? 'visibility_off' : 'visibility'"
+              class="cursor-pointer"
+              @click="show.confirm_password = !show.confirm_password"
+            />
+          </template>
+        </q-input>
 
         <div class="row q-gutter-sm justify-end q-pt-sm">
           <q-btn v-if="forced" flat no-caps label="Log out" color="grey-8" @click="onLogout" />
@@ -74,6 +98,7 @@ const router = useRouter()
 const forced = computed(() => auth.mustChangePassword)
 const form = reactive({ current_password: '', new_password: '', confirm_password: '' })
 const errors = reactive({})
+const show = reactive({ current_password: false, new_password: false, confirm_password: false })
 const loading = ref(false)
 
 // Lists exactly what the new password is missing
