@@ -9,8 +9,6 @@ CREATE DATABASE IF NOT EXISTS ams_db
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ams_db;
 
-SET FOREIGN_KEY_CHECKS = 0;
-
 -- -------------------------------------------------------------
 -- Roles & permissions (RBAC)
 -- data_scope: which records the role sees
@@ -62,8 +60,7 @@ CREATE TABLE tbl_departments (
   updated_at       DATETIME     NULL ON UPDATE CURRENT_TIMESTAMP,
   deleted_at       DATETIME     NULL,
   UNIQUE KEY uq_department_code (department_code),
-  CONSTRAINT fk_dept_head FOREIGN KEY (head_employee_id)
-    REFERENCES tbl_employees (id) ON DELETE SET NULL
+  KEY idx_dept_head (head_employee_id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE tbl_locations (
@@ -109,6 +106,11 @@ CREATE TABLE tbl_employees (
   CONSTRAINT fk_employee_location FOREIGN KEY (location_id)
     REFERENCES tbl_locations (id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
+
+-- Department head FK (added after tbl_employees exists)
+ALTER TABLE tbl_departments
+  ADD CONSTRAINT fk_dept_head FOREIGN KEY (head_employee_id)
+    REFERENCES tbl_employees (id) ON DELETE SET NULL;
 
 -- -------------------------------------------------------------
 -- Authentication
@@ -204,8 +206,6 @@ CREATE TABLE tbl_system_settings (
   CONSTRAINT fk_setting_user FOREIGN KEY (updated_by)
     REFERENCES tbl_users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
-
-SET FOREIGN_KEY_CHECKS = 1;
 
 -- =============================================================
 -- Seed data
