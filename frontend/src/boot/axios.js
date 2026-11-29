@@ -1,32 +1,81 @@
-import { boot } from 'quasar/wrappers'
+import { defineBoot } from '#q-app'
 import { LocalStorage, Notify } from 'quasar'
 import axios from 'axios'
+import { session } from '@/utils/session'
 
 const protocol = LocalStorage.getItem('protocol') || 'http:'
 const hostname = LocalStorage.getItem('hostname') || 'localhost'
+const baseURL = `${protocol}//${hostname}:8081`
 
 const api = axios.create({
-  baseURL: `${protocol}//${hostname}:8081`,
+  baseURL,
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 })
 
+// Login and refresh calls must never trigger a token refresh
+const skipRefresh = (config) => {
+  const url = (config.url || '').replace(/^\//, '')
+  return url === 'refreshToken' || (url === 'authenticate' && config.method === 'post')
+}
+
 // Read the token on every request so it is never stale after login/logout
 api.interceptors.request.use((config) => {
-  config.headers.Authorization = `Bearer ${LocalStorage.getItem('Bearer') || ''}`
+  const token = session.getAccessToken()
+  if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
 
-export default boot(({ app, router }) => {
+// One refresh at a time; parallel 401s wait for the same promise
+let refreshPromise = null
+
+const refreshTokens = () => {
+  if (!refreshPromise) {
+    const refresh_token = session.getRefreshToken()
+
+    refreshPromise = (
+      refresh_token
+        ? axios.post(`${baseURL}/refreshToken`, { refresh_token })
+        : Promise.reject(new Error('No refresh token'))
+    )
+      .then(({ data }) => {
+        session.setTokens(data.data)
+        return data.data.access_token
+      })
+      .finally(() => {
+        refreshPromise = null
+      })
+  }
+
+  return refreshPromise
+}
+
+export default defineBoot(({ app, router }) => {
   api.interceptors.response.use(
     (response) => response,
-    (error) => {
-      if (error.response?.status === 401) {
-        LocalStorage.remove('Bearer')
-        // Redirect only once a /login route exists
-        const login = router.resolve('/login')
-        if (login.matched.some((r) => r.path === '/login')) router.push('/login')
+    async (error) => {
+      const { config, response } = error
+      if (response?.status === 401 && config && !config._retry && !skipRefresh(config)) {
+        config._retry = true
+
+        try {
+          const token = await refreshTokens()
+          config.headers.Authorization = `Bearer ${token}`
+          return api(config)
+        } catch {
+          session.clear()
+          error.sessionExpired = true
+
+          if (router.currentRoute.value.path !== '/login') {
+            Notify.create({ type: 'warning', message: 'Session expired. Please log in again.' })
+            router.replace({
+              path: '/login',
+              query: { redirect: router.currentRoute.value.fullPath },
+            })
+          }
+        }
       }
+
       return Promise.reject(error)
     },
   )
@@ -41,10 +90,12 @@ const ChainCallback = (promise, callback = {}) => {
       typeof callback.success === 'function' && callback.success(response)
     })
     .catch((error) => {
-      Notify.create({
-        type: 'negative',
-        message: error.response?.data?.message || error.message,
-      })
+      if (!error.sessionExpired) {
+        Notify.create({
+          type: 'negative',
+          message: error.response?.data?.message || error.message,
+        })
+      }
       typeof callback.catch === 'function' && callback.catch(error)
     })
 }

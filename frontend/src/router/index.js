@@ -7,17 +7,10 @@ import {
 } from 'vue-router'
 
 import routes from './routes.js'
+import { useAuthStore } from '@/stores/auth'
+import { session } from '@/utils/session'
 
-/*
- * If not building with SSR mode, you can
- * directly export the Router instantiation;
- *
- * The function below can be async too; either use
- * async/await or return a Promise which resolves
- * with the Router instance.
- */
-
-export default defineRouter((/* { store, ssrContext } */) => {
+export default defineRouter(({ store }) => {
   const createHistory = import.meta.env.QUASAR_SERVER
     ? createMemoryHistory
     : import.meta.env.QUASAR_VUE_ROUTER_MODE === 'history'
@@ -32,6 +25,48 @@ export default defineRouter((/* { store, ssrContext } */) => {
     // quasar.conf.js -> build -> vueRouterMode
     // quasar.conf.js -> build -> publicPath
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE),
+  })
+
+  Router.beforeEach(async (to) => {
+    const auth = useAuthStore(store)
+    const hasToken = !!session.getAccessToken()
+    const requiresAuth = to.matched.some((r) => r.meta.requiresAuth)
+
+    // Logged-in users skip the login page
+    if (to.meta.guest) {
+      return hasToken ? { name: 'dashboard' } : true
+    }
+
+    if (!requiresAuth) return true
+
+    if (!hasToken) {
+      return { name: 'login', query: { redirect: to.fullPath } }
+    }
+
+    // Load profile once per app start (page refresh)
+    if (!auth.user) {
+      try {
+        await auth.fetchMe()
+      } catch {
+        auth.clear()
+        return { name: 'login', query: { redirect: to.fullPath } }
+      }
+    }
+
+    // First login / reset: force password change
+    if (auth.mustChangePassword && to.name !== 'change-password') {
+      return { name: 'change-password' }
+    }
+
+    if (to.meta.permission && !auth.can(to.meta.permission)) {
+      return { name: 'forbidden' }
+    }
+
+    return true
+  })
+
+  Router.afterEach((to) => {
+    document.title = to.meta.title ? `${to.meta.title} | AssetFlow` : 'AssetFlow'
   })
 
   return Router
