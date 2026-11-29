@@ -43,37 +43,39 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="drawer" show-if-above bordered :width="260" class="bg-grey-1">
+    <q-drawer v-model="drawer" show-if-above bordered :width="260" class="bg-grey-1 column no-wrap">
       <div class="row items-center q-px-md q-py-md">
         <q-icon name="inventory_2" size="28px" color="primary" />
         <div class="text-h6 text-weight-bold q-ml-sm text-primary">AssetFlow</div>
       </div>
 
-      <q-list padding>
-        <template v-for="(group, i) in menu" :key="i">
-          <q-item-label v-if="group.header" header class="text-uppercase text-caption q-pb-xs">
-            {{ group.header }}
-          </q-item-label>
+      <q-scroll-area class="col" :thumb-style="thumbStyle" :bar-style="barStyle">
+        <q-list padding>
+          <template v-for="(group, i) in menu" :key="i">
+            <q-item-label v-if="group.header" header class="text-uppercase text-caption q-pb-xs">
+              {{ group.header }}
+            </q-item-label>
 
-          <q-item
-            v-for="item in group.items"
-            :key="item.label"
-            v-ripple
-            clickable
-            :to="item.soon ? undefined : item.to"
-            :disable="item.soon"
-            exact
-            active-class="text-primary bg-blue-1 text-weight-medium"
-            class="q-mx-sm rounded-borders"
-          >
-            <q-item-section avatar><q-icon :name="item.icon" /></q-item-section>
-            <q-item-section>{{ item.label }}</q-item-section>
-            <q-item-section v-if="item.soon" side>
-              <q-badge outline color="grey-6" label="Soon" />
-            </q-item-section>
-          </q-item>
-        </template>
-      </q-list>
+            <q-item
+              v-for="item in group.items"
+              :key="item.label"
+              v-ripple
+              clickable
+              :to="item.soon ? undefined : item.to"
+              :disable="item.soon"
+              exact
+              active-class="text-primary bg-blue-1 text-weight-medium"
+              class="q-mx-sm rounded-borders"
+            >
+              <q-item-section avatar><q-icon :name="item.icon" /></q-item-section>
+              <q-item-section>{{ item.label }}</q-item-section>
+              <q-item-section v-if="item.soon" side>
+                <q-badge outline color="grey-6" label="Soon" />
+              </q-item-section>
+            </q-item>
+          </template>
+        </q-list>
+      </q-scroll-area>
     </q-drawer>
 
     <q-page-container>
@@ -92,6 +94,15 @@ const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
 const drawer = ref(false)
+
+const thumbStyle = {
+  right: '2px',
+  borderRadius: '4px',
+  width: '5px',
+  backgroundColor: '#1976d2',
+  opacity: '0.35',
+}
+const barStyle = { right: '1px', width: '7px', opacity: '0' }
 
 // Only show items the user is allowed to see; drop empty groups
 const menu = computed(() =>
