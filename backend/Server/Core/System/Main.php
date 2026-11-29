@@ -138,6 +138,63 @@ class Main
     }
 
     /**
+     * Paginated, sorted SELECT for list pages (matches Quasar QTable).
+     * Set joins/wheres on $this->db first, then call this.
+     *
+     * Payload: page (1-based), rows_per_page (0 = all, max 100), sort_by, descending
+     *
+     * @param string $table Table with alias, e.g. 'tbl_employees e'
+     * @param string $columns SELECT columns
+     * @param array<string, string> $sortable sort_by key => column
+     * @param string $default_sort Key in $sortable
+     * @param array $payload Request payload
+     * @return array{rows: array, total: int, page: int, rows_per_page: int}
+     */
+    public function paginate(string $table, string $columns, array $sortable, string $default_sort, array $payload): array
+    {
+        $page = max(1, (int)($payload['page'] ?? 1));
+        $per_page = (int)($payload['rows_per_page'] ?? 10);
+        $per_page = $per_page <= 0 ? 0 : min($per_page, 100);
+
+        $sort_key = $payload['sort_by'] ?? $default_sort;
+        $sort_column = $sortable[$sort_key] ?? $sortable[$default_sort];
+        $direction = filter_var($payload['descending'] ?? false, FILTER_VALIDATE_BOOLEAN) ? 'DESC' : 'ASC';
+
+        $this->db->orderBy($sort_column, $direction);
+
+        $limit = $per_page === 0 ? null : [($page - 1) * $per_page, $per_page];
+        $rows = $this->db->withTotalCount()->get($table, $limit, $columns);
+
+        return [
+            'rows' => $rows ?: [],
+            'total' => (int)$this->db->totalCount,
+            'page' => $page,
+            'rows_per_page' => $per_page,
+        ];
+    }
+
+    /**
+     * Add a LIKE search across several columns to the next query
+     *
+     * @param string|null $search
+     * @param string[] $columns
+     * @return void
+     */
+    public function whereSearch(?string $search, array $columns): void
+    {
+        $search = trim((string)$search);
+
+        if ($search === '') {
+            return;
+        }
+
+        $like = '%' . addcslashes($search, '%_\\') . '%';
+        $conditions = implode(' OR ', array_map(fn ($c) => "$c LIKE ?", $columns));
+
+        $this->db->where("($conditions)", array_fill(0, count($columns), $like));
+    }
+
+    /**
      * Last DB error check + log
      *
      * @return bool True if the last query failed
