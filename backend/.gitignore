@@ -1,0 +1,7 @@
+/vendor/
+.env
+Server/Logs/*
+!Server/Logs/.gitkeep
+Server/Core/Uploads/*
+!Server/Core/Uploads/.gitkeep
+!Server/Core/Uploads/.htaccess

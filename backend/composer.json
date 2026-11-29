@@ -1,0 +1,22 @@
+{
+  "name": "jva-code/assetflow-backend",
+  "description": "AssetFlow - Asset Management System API",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "ext-json": "*",
+    "ext-mysqli": "*",
+    "firebase/php-jwt": "^6.10",
+    "thingengineer/mysqli-database-class": "dev-master"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11"
+  },
+  "autoload": {
+    "psr-4": {
+      "Core\\": "Server/Core"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
