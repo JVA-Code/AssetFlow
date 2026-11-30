@@ -47,6 +47,18 @@ const routes = [
         meta: { title: 'Locations', permission: 'location.view' },
       },
       {
+        path: 'users',
+        name: 'users',
+        component: () => import('@/pages/admin/UsersPage.vue'),
+        meta: { title: 'Users', permission: 'user.view' },
+      },
+      {
+        path: 'roles',
+        name: 'roles',
+        component: () => import('@/pages/admin/RolesPage.vue'),
+        meta: { title: 'Roles & Permissions', permission: 'user.view' },
+      },
+      {
         path: 'forbidden',
         name: 'forbidden',
         component: () => import('@/pages/ForbiddenPage.vue'),

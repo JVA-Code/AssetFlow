@@ -132,3 +132,25 @@ export function archiveRecord($q, resource, id, label) {
       .onCancel(() => resolve(false))
   })
 }
+
+/**
+ * Yes/No confirmation dialog. Resolves true on OK.
+ * `message` is plain text; `bold` (optional) is shown in bold and escaped.
+ */
+export function confirmAction(
+  $q,
+  { title, message, bold = '', okLabel = 'OK', color = 'primary' },
+) {
+  return new Promise((resolve) => {
+    $q.dialog({
+      title,
+      message: escapeHtml(message).replace('{bold}', `<b>${escapeHtml(bold)}</b>`),
+      html: true,
+      cancel: { flat: true, noCaps: true, color: 'grey-8' },
+      ok: { label: okLabel, color, unelevated: true, noCaps: true },
+      persistent: true,
+    })
+      .onOk(() => resolve(true))
+      .onCancel(() => resolve(false))
+  })
+}
