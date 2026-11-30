@@ -1,67 +1,69 @@
 const routes = [
   {
     path: '/login',
-    component: () => import('@/layouts/AuthLayout.vue'),
+    component: () => import('@/layouts/AuthLayout/AuthLayout.vue'),
     meta: { guest: true },
-    children: [{ path: '', name: 'login', component: () => import('@/pages/auth/LoginPage.vue') }],
+    children: [
+      { path: '', name: 'login', component: () => import('@/pages/auth/Login/LoginPage.vue') },
+    ],
   },
   {
     path: '/change-password',
-    component: () => import('@/layouts/AuthLayout.vue'),
+    component: () => import('@/layouts/AuthLayout/AuthLayout.vue'),
     meta: { requiresAuth: true },
     children: [
       {
         path: '',
         name: 'change-password',
-        component: () => import('@/pages/auth/ChangePasswordPage.vue'),
+        component: () => import('@/pages/auth/ChangePassword/ChangePasswordPage.vue'),
       },
     ],
   },
   {
     path: '/',
-    component: () => import('@/layouts/MainLayout.vue'),
+    component: () => import('@/layouts/MainLayout/MainLayout.vue'),
     meta: { requiresAuth: true },
     children: [
       {
         path: '',
         name: 'dashboard',
-        component: () => import('@/pages/DashboardPage.vue'),
+        component: () => import('@/pages/Dashboard/DashboardPage.vue'),
         meta: { title: 'Dashboard', permission: 'dashboard.view' },
       },
       {
         path: 'employees',
         name: 'employees',
-        component: () => import('@/pages/admin/EmployeesPage.vue'),
+        component: () => import('@/pages/admin/Employees/EmployeesPage.vue'),
         meta: { title: 'Employees', permission: 'employee.view' },
       },
       {
         path: 'departments',
         name: 'departments',
-        component: () => import('@/pages/admin/DepartmentsPage.vue'),
+        component: () => import('@/pages/admin/Departments/DepartmentsPage.vue'),
         meta: { title: 'Departments', permission: 'department.view' },
       },
       {
         path: 'locations',
         name: 'locations',
-        component: () => import('@/pages/admin/LocationsPage.vue'),
+        component: () => import('@/pages/admin/Locations/LocationsPage.vue'),
         meta: { title: 'Locations', permission: 'location.view' },
       },
       {
         path: 'users',
         name: 'users',
-        component: () => import('@/pages/admin/UsersPage.vue'),
+        component: () => import('@/pages/admin/Users/UsersPage.vue'),
         meta: { title: 'Users', permission: 'user.view' },
       },
       {
         path: 'roles',
         name: 'roles',
-        component: () => import('@/pages/admin/RolesPage.vue'),
+        component: () => import('@/pages/admin/Roles/RolesPage.vue'),
         meta: { title: 'Roles & Permissions', permission: 'user.view' },
       },
       {
         path: 'forbidden',
         name: 'forbidden',
-        component: () => import('@/pages/ForbiddenPage.vue'),
+        component: () => import('@/pages/errors/Forbidden/ForbiddenPage.vue'),
         meta: { title: 'Access Denied' },
       },
     ],
@@ -70,7 +72,7 @@ const routes = [
   // Always leave this as last one
   {
     path: '/:catchAll(.*)*',
-    component: () => import('@/pages/ErrorNotFound.vue'),
+    component: () => import('@/pages/errors/NotFound/ErrorNotFound.vue'),
   },
 ]
 

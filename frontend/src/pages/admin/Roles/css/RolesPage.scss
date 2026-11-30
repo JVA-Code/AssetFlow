@@ -1,0 +1,10 @@
+.permission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px 24px;
+}
+
+.dialog-card {
+  width: 440px;
+  max-width: 95vw;
+}
