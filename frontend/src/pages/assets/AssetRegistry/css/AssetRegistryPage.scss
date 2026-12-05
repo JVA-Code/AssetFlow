@@ -1,0 +1,26 @@
+.dialog-card {
+  width: 720px;
+  max-width: 95vw;
+}
+
+.detail-card {
+  width: 560px;
+  max-width: 95vw;
+}
+
+.detail-notes {
+  white-space: pre-wrap;
+}
+
+.summary-card {
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--q-primary);
+  }
+
+  &--active {
+    border-color: var(--q-primary);
+    background: rgba(25, 118, 210, 0.06);
+  }
+}

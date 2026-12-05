@@ -7,7 +7,8 @@ export default [
   {
     header: 'Assets',
     items: [
-      { label: 'Asset Registry', icon: 'inventory_2', permission: 'asset.view', soon: true },
+      { label: 'Asset Registry', icon: 'inventory_2', to: '/assets', permission: 'asset.view' },
+      { label: 'Categories', icon: 'category', to: '/asset-categories', permission: 'asset.view' },
       { label: 'Inventory', icon: 'warehouse', permission: 'asset.view', soon: true },
       { label: 'Assignments', icon: 'assignment_ind', permission: 'assignment.view', soon: true },
       { label: 'Requests', icon: 'request_quote', permission: 'request.view', soon: true },
