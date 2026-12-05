@@ -1,0 +1,27 @@
+.dialog-card {
+  width: 560px;
+  max-width: 95vw;
+}
+
+.stock-card {
+  width: 520px;
+  max-width: 95vw;
+}
+
+.history-card {
+  width: 680px;
+  max-width: 95vw;
+}
+
+.summary-card {
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--q-primary);
+  }
+
+  &--active {
+    border-color: var(--q-primary);
+    background: rgba(25, 118, 210, 0.06);
+  }
+}

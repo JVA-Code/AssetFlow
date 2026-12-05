@@ -8,7 +8,7 @@ use Core\System\Main;
  * Class Validator
  *
  * Rules (pipe-separated):
- *   required, nullable, string, int, email, max:N, min:N,
+ *   required, nullable, string, int, decimal, date, email, max:N, min:N,
  *   in:a,b,c, exists:table,column, unique:table,column[,ignore_id]
  *
  * Usage:
@@ -68,6 +68,15 @@ class Validator extends Main
 
             case 'int':
                 return filter_var($value, FILTER_VALIDATE_INT) !== false ? null : "$label must be a whole number.";
+
+            case 'decimal':
+                return is_numeric($value) && (float)$value >= 0 && (float)$value < 1e12
+                    ? null
+                    : "$label must be a positive number.";
+
+            case 'date':
+                $d = \DateTime::createFromFormat('Y-m-d', (string)$value);
+                return $d && $d->format('Y-m-d') === (string)$value ? null : "$label must be a valid date (YYYY-MM-DD).";
 
             case 'email':
                 return filter_var($value, FILTER_VALIDATE_EMAIL) ? null : "$label must be a valid email address.";
