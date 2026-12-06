@@ -1,0 +1,22 @@
+.dialog-card {
+  width: 520px;
+  max-width: 95vw;
+}
+
+.return-card {
+  width: 520px;
+  max-width: 95vw;
+}
+
+.summary-card {
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--q-primary);
+  }
+
+  &--active {
+    border-color: var(--q-primary);
+    background: rgba(25, 118, 210, 0.06);
+  }
+}
