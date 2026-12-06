@@ -113,6 +113,7 @@ export default defineComponent({
       'assets',
       filters,
       'created_at',
+      true,
     )
     const reloadAll = () => {
       reload()

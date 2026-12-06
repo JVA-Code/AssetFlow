@@ -5,17 +5,19 @@ import { api } from '@/boot/axios'
 /**
  * Server-side QTable state for list endpoints that return { rows, total }.
  *
+ * Pass descending = true to start with the newest first.
+ *
  * Usage:
  *   const filters = reactive({ search: '', department_id: null })
  *   const { rows, loading, pagination, onRequest, reload } = useServerTable('employees', filters, 'full_name')
  *   <q-table :rows="rows" :loading="loading" v-model:pagination="pagination" @request="onRequest" />
  */
-export function useServerTable(resource, filters = {}, sortBy = null) {
+export function useServerTable(resource, filters = {}, sortBy = null, descending = false) {
   const rows = ref([])
   const loading = ref(false)
   const pagination = ref({
     sortBy,
-    descending: false,
+    descending,
     page: 1,
     rowsPerPage: 10,
     rowsNumber: 0,

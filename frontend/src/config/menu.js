@@ -16,7 +16,7 @@ export default [
         to: '/assignments',
         permission: 'assignment.view',
       },
-      { label: 'Requests', icon: 'request_quote', permission: 'request.view', soon: true },
+      { label: 'Requests', icon: 'request_quote', to: '/requests', permission: 'request.view' },
       { label: 'Maintenance', icon: 'build', to: '/maintenance', permission: 'maintenance.view' },
     ],
   },

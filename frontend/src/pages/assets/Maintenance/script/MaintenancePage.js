@@ -99,6 +99,7 @@ export default defineComponent({
       'maintenance',
       filters,
       'created_at',
+      true,
     )
     const reloadAll = () => {
       reload()

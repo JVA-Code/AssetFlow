@@ -97,6 +97,7 @@ export default defineComponent({
       'assignments',
       filters,
       'assigned_at',
+      true,
     )
     const reloadAll = () => {
       reload()
