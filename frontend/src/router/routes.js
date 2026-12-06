@@ -49,6 +49,12 @@ const routes = [
         meta: { title: 'Inventory', permission: 'asset.view' },
       },
       {
+        path: 'assignments',
+        name: 'assignments',
+        component: () => import('@/pages/assets/Assignments/AssignmentsPage.vue'),
+        meta: { title: 'Assignments', permission: 'assignment.view' },
+      },
+      {
         path: 'employees',
         name: 'employees',
         component: () => import('@/pages/admin/Employees/EmployeesPage.vue'),
