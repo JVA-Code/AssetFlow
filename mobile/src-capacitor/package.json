@@ -1,0 +1,13 @@
+{
+  "name": "assetflow-mobile-capacitor",
+  "version": "1.0.0",
+  "description": "AssetFlow mobile: Capacitor native project",
+  "private": true,
+  "dependencies": {
+    "@capacitor-mlkit/barcode-scanning": "^8.2.2",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  }
+}
