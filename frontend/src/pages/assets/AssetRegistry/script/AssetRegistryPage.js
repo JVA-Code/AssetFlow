@@ -2,6 +2,7 @@ import { computed, defineComponent, onMounted, reactive, ref, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { api } from '@/boot/axios'
 import { useAuthStore } from '@/stores/auth'
+import { printQrLabels } from '@/utils/qrLabels'
 import {
   archiveRecord,
   fetchOptions,
@@ -238,6 +239,16 @@ export default defineComponent({
     }
 
     // Details
+    const selected = ref([])
+
+    const printLabels = async (list) => {
+      try {
+        await printQrLabels(list)
+      } catch (e) {
+        $q.notify({ type: 'negative', message: e.message })
+      }
+    }
+
     const detailDialog = ref(false)
     const detail = ref(null)
 
@@ -315,6 +326,8 @@ export default defineComponent({
       openForm,
       onSave,
       onArchive,
+      selected,
+      printLabels,
       detailDialog,
       detail,
       detailFields,

@@ -14,6 +14,7 @@ use Core\System\Main;
  *   GET    /assets                 List (search, category_id, status, condition_status,
  *                                  department_id, location_id, page, rows_per_page, sort_by, descending)
  *   GET    /assets?summary=1       Counts per status (respects data scope)
+ *   GET    /assets?code=LAP-2026-00001   One asset by its code (used by the mobile QR scanner)
  *   GET    /assets/{id}            One asset with its status history
  *   POST   /assets                 Create; asset code is generated (e.g. LAP-2026-00001)
  *   PUT    /assets/{id}            Update details; optional status + remarks
@@ -66,8 +67,11 @@ class Assets extends Main implements ModuleInterface
             return $this->summary();
         }
 
-        if (!empty($payload['id'])) {
-            $asset = $this->find((int)$payload['id']);
+        if (!empty($payload['id']) || !empty($payload['code'])) {
+            // The mobile app looks an asset up by the code printed in its QR label
+            $asset = !empty($payload['id'])
+                ? $this->find((int)$payload['id'])
+                : $this->findByCode((string)$payload['code']);
 
             if (!$asset) {
                 return $this->Messages->jsonErrorNotFound('Asset');
@@ -288,6 +292,19 @@ class Assets extends Main implements ModuleInterface
     {
         $this->joins();
         $this->db->where('a.id', $id);
+        $this->db->where('a.deleted_at', null, 'IS');
+        (new Permissions())->applyScope('a.department_id', 'a.custodian_employee_id');
+
+        return $this->db->getOne('tbl_assets a', self::COLUMNS) ?: null;
+    }
+
+    /**
+     * Find a non-archived asset by its asset code (QR label content)
+     */
+    private function findByCode(string $code): ?array
+    {
+        $this->joins();
+        $this->db->where('a.asset_code', strtoupper(trim($code)));
         $this->db->where('a.deleted_at', null, 'IS');
         (new Permissions())->applyScope('a.department_id', 'a.custodian_employee_id');
 

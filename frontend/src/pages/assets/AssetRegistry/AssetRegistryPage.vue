@@ -104,9 +104,26 @@
         </div>
       </q-card-section>
 
+      <q-banner v-if="selected.length" dense class="bg-blue-1 text-primary">
+        {{ selected.length }} selected
+        <template #action>
+          <q-btn
+            flat
+            no-caps
+            dense
+            icon="qr_code_2"
+            label="Print QR labels"
+            @click="printLabels(selected)"
+          />
+          <q-btn flat no-caps dense label="Clear" @click="selected = []" />
+        </template>
+      </q-banner>
+
       <q-table
         v-model:pagination="pagination"
+        v-model:selected="selected"
         flat
+        selection="multiple"
         :rows="rows"
         :columns="columns"
         :loading="loading"
@@ -157,6 +174,16 @@
           <q-td :props="props" auto-width>
             <q-btn flat round dense icon="visibility" color="grey-8" @click="openDetail(props.row)">
               <q-tooltip>Details</q-tooltip>
+            </q-btn>
+            <q-btn
+              flat
+              round
+              dense
+              icon="qr_code_2"
+              color="grey-8"
+              @click="printLabels([props.row])"
+            >
+              <q-tooltip>Print QR label</q-tooltip>
             </q-btn>
             <q-btn
               v-if="canUpdate"
@@ -451,6 +478,9 @@
             </div>
           </div>
           <q-space />
+          <q-btn flat round dense icon="qr_code_2" color="grey-8" @click="printLabels([detail])">
+            <q-tooltip>Print QR label</q-tooltip>
+          </q-btn>
           <q-btn v-close-popup flat round dense icon="close" />
         </q-card-section>
 
