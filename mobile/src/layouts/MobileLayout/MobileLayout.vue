@@ -12,7 +12,7 @@
     </q-page-container>
 
     <q-footer elevated class="bg-white text-grey-8">
-      <q-tabs no-caps dense active-color="primary" indicator-color="primary" class="nav-tabs">
+      <q-tabs no-caps dense active-color="primary" indicator-color="primary">
         <q-route-tab
           v-for="t in tabs"
           :key="t.name"

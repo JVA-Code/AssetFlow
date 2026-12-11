@@ -79,7 +79,11 @@ export default defineConfig((/* ctx */) => {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
     framework: {
-      config: {},
+      config: {
+        // Capacitor already keeps the WebView clear of the status/navigation bars,
+        // so Quasar's own safe-area padding would double the header and tab-bar height.
+        capacitor: { androidStatusBarPadding: false },
+      },
 
       // iconSet: 'material-icons', // Quasar icon set
       // lang: 'en-US', // Quasar language pack

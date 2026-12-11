@@ -1,0 +1,12 @@
+// Keep content readable on tablets and in landscape: centered column, full width on phones
+.q-page-container > .q-page {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+// Long names/codes never push the layout wider than the screen
+.q-item__label,
+.q-card .text-h6 {
+  overflow-wrap: anywhere;
+}

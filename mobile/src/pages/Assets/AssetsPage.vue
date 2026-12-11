@@ -14,7 +14,7 @@
     <q-list separator class="q-mt-sm">
       <q-item v-for="a in rows" :key="a.id" clickable @click="open(a)">
         <q-item-section>
-          <q-item-label>{{ a.asset_name }}</q-item-label>
+          <q-item-label lines="1">{{ a.asset_name }}</q-item-label>
           <q-item-label caption
             >{{ a.asset_code }} · {{ a.location_name || 'No location' }}</q-item-label
           >

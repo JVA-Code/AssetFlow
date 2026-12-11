@@ -1,4 +1,25 @@
+// Scrolls instead of clipping when the keyboard opens or the screen is short
+.login-page {
+  align-items: flex-start;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
 .login-box {
   width: 100%;
   max-width: 380px;
+  margin-inline: auto;
+}
+
+// Plain flex column: every field and the button share the same width and gap
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-height: 700px) {
+  .login-page {
+    align-items: center;
+  }
 }

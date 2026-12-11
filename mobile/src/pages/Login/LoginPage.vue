@@ -1,5 +1,5 @@
 <template>
-  <q-page class="login-page flex flex-center q-pa-md">
+  <q-page class="login-page flex q-pa-md">
     <div class="login-box">
       <div class="text-center q-mb-lg">
         <q-icon name="qr_code_scanner" size="56px" color="primary" />
@@ -7,7 +7,7 @@
         <div class="text-caption text-grey-7">Scan an asset label to see its details</div>
       </div>
 
-      <q-form class="q-gutter-md" @submit.prevent="onSubmit">
+      <q-form class="login-form" @submit.prevent="onSubmit">
         <q-input
           v-model="form.server"
           label="Server address"

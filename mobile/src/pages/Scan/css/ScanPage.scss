@@ -1,5 +1,6 @@
+// Scales with the screen: smaller on short/landscape phones, capped on tablets
 .scan-button {
-  width: 140px;
-  height: 140px;
-  font-size: 56px;
+  width: clamp(96px, 34vmin, 160px);
+  height: clamp(96px, 34vmin, 160px);
+  font-size: clamp(40px, 14vmin, 64px);
 }
